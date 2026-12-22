@@ -1,8 +1,10 @@
-# 🎓 SkillSwap - Peer-to-Peer Learning Platform
+# SkillSwap — Peer-to-Peer Learning Platform
+
+![React](https://img.shields.io/badge/React-Frontend-61DAFB) ![Node.js](https://img.shields.io/badge/Node.js-Backend-339933) ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1) ![Socket.IO](https://img.shields.io/badge/Socket.IO-Realtime-black)
 
 A modern marketplace for peer-to-peer mentorship with real-time chat, credit-based booking, and mentor discovery. (Peer-to-Peer Learning & Mentorship)
 
-Full-stack app built from the provided PDF spec:
+## Core features
 - User authentication (JWT in HTTP-only cookies)
 - Skill marketplace (search + filter)
 - Mentor availability (time slots) + booking (double-booking prevention)
@@ -14,7 +16,7 @@ Project split:
 - `backend/` Node.js + Express + MySQL + Socket.io
 - `frontend/` React UI with interactive booking + real-time chat
 
-## Tech (as per the PDF)
+## Technology stack
 - **Frontend:** React JS, Fetch API (Axios compatible)
 - **Backend:** Node.js, Express.js, MySQL, Socket.io
 - **Security:** JWT Authentication, bcrypt Password Hashing, HTTP-only Cookies
@@ -41,8 +43,8 @@ npm run dev
 ```
 
 **Before running:** Ensure MySQL is running and database exists:
-```sql
-CREATE DATABASE skillswap;
+```bash
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS skillswap;"
 mysql -u root -p skillswap < backend/sql/schema.sql
 ```
 
@@ -50,14 +52,14 @@ mysql -u root -p skillswap < backend/sql/schema.sql
 
 ## ✅ What's Fixed
 
-This is an **error-free, production-ready version** with:
+The documented implementation includes:
 
 - ✅ **Missing authentication endpoints added**: `/api/auth/me`, `/api/auth/logout`
 - ✅ **Database schema optimized**: All tables with proper foreign keys & indexes
 - ✅ **Demo data seeded automatically**: 2 mentors, 1 learner, time slots, sample chat
 - ✅ **Transaction safety**: Double-booking prevention via MySQL locking
 - ✅ **Real-time chat working**: Socket.io configured with authentication
-- ✅ **HTTP-only JWT cookies**: Secure token storage, XSS-protected
+- ✅ **HTTP-only JWT cookies**: Reduces direct JavaScript access to tokens
 - ✅ **Credit system**: Deduction on booking, earning on completion
 - ✅ **Comprehensive documentation**: Setup guide + API reference
 
